@@ -1,0 +1,184 @@
+/* --- MAGICAL ROMANTIC THEME --- */
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Richer Gradient Animation */
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'EB Garamond', serif;
+    overflow: hidden; 
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- FLOATING BACKGROUND HEARTS --- */
+.bg-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; 
+}
+
+.bg-hearts li {
+    position: absolute;
+    display: block;
+    list-style: none;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    animation: animate 25s linear infinite;
+    bottom: -150px;
+    clip-path: path("M10,30 A20,20,0,0,1,50,30 A20,20,0,0,1,90,30 Q90,60,50,90 Q10,60,10,30 Z");
+    transform: scale(0.5); 
+}
+
+/* Random Positions for Hearts */
+.bg-hearts li:nth-child(1){ left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+.bg-hearts li:nth-child(2){ left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+.bg-hearts li:nth-child(3){ left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+.bg-hearts li:nth-child(4){ left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+.bg-hearts li:nth-child(5){ left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+.bg-hearts li:nth-child(6){ left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+.bg-hearts li:nth-child(7){ left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+.bg-hearts li:nth-child(8){ left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+.bg-hearts li:nth-child(9){ left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+.bg-hearts li:nth-child(10){ left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+@keyframes animate {
+    0%{ transform: translateY(0) rotate(0deg) scale(0.5); opacity: 1; border-radius: 0; }
+    100%{ transform: translateY(-1000px) rotate(720deg) scale(0.5); opacity: 0; border-radius: 50%; }
+}
+
+/* --- CANVAS FOR CONFETTI --- */
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* --- GLASS CARD --- */
+.glass-container {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.title {
+    font-family: 'Sacramento', cursive;
+    font-size: 4rem;
+    color: #c2185b;
+    margin: 10px 0 0 0;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+}
+
+.subtitle { font-size: 1.5rem; color: #4a4a4a; margin-top: 5px; font-style: italic; }
+
+/* Photo Slider */
+.slider-frame {
+    width: 100%;
+    height: 250px;
+    margin: 25px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.slide-images {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    animation: slideShow 9s infinite;
+}
+
+.img-container { width: 100%; flex-shrink: 0; }
+.img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+@keyframes slideShow {
+    0%, 30% { transform: translateX(0); }
+    33%, 63% { transform: translateX(-100%); }
+    66%, 100% { transform: translateX(-200%); }
+}
+
+/* Interaction Zone */
+.question-text { font-size: 1.8rem; margin: 25px 0; font-weight: 600; color: #333; }
+.buttons { display: flex; justify-content: center; gap: 20px; position: relative; min-height: 60px; }
+
+/* Button Styles */
+.btn {
+    padding: 12px 35px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.yes-btn {
+    background: linear-gradient(to right, #ff6b81, #ff4757);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.yes-btn:hover { background: #ff4757; animation: none; transform: scale(1.1); }
+
+.no-btn {
+    background-color: #ffffff;
+    color: #4a4a4a;
+    position: absolute;
+    left: 60%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Success Message */
+.hidden { display: none; }
+#success-message { margin-top: 20px; animation: popIn 0.5s ease; }
+#success-message h2 { color: #d63384; font-family: 'Sacramento', cursive; font-size: 3.5rem; }
+.hearts { font-size: 2.5rem; margin-top: 10px; }
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Mobile Tweaks */
+@media (max-width: 600px) {
+    .title { font-size: 3rem; }
+    .glass-container { padding: 25px; width: 90%; }
+    .slider-frame { height: 220px; }
+}

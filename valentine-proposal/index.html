@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Error 404: Layout Test</title>
+    <meta name="description" content="Debug log: CSS grid realignment test. Please ignore.">
+    <meta property="og:title" content="Mobile View Configuration - v2.1">
+    <meta property="og:description" content="Testing button responsiveness and layout shifting. Click to verify view.">
+    <meta property="og:image" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-hearts">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="glass-container">
+        
+        <p class="subtitle">I have a question for you...</p>
+        <h1 class="title">Will you be my Valentine, Andeso?</h1>
+
+        <div class="slider-frame">
+            <div class="slide-images">
+                <div class="img-container"><img src="images/us1.jpg.jpeg" alt="Us 1"></div>
+                <div class="img-container"><img src="images/us2.jpg.jpeg" alt="Us 2"></div>
+                <div class="img-container"><img src="images/us3.jpg.jpeg" alt="Us 3"></div>
+            </div>
+        </div>
+
+        <div class="interaction-zone">
+            <p class="question-text">So, what do you say?</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" onclick="acceptLove()">YES, I'd love to! ❤️</button>
+                
+                <button class="btn no-btn" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">NO</button>
+            </div>
+        </div>
+
+        <div id="success-message" class="hidden">
+            <h2>Yay! Happy Valentine's, Andeso! 🌹</h2>
+            <p>I knew you were the one. Sending you to WhatsApp...</p>
+            <div class="hearts">💖 💖 💖</div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
